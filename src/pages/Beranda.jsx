@@ -19,7 +19,7 @@ export default function Beranda() {
   const [alamatSiswa, setAlamatSiswa] = useState("");
   const [tanggalSiswa, setTanggalSiswa] = useState(""); 
   const [jurusanSiswa, setJurusanSiswa] = useState(""); 
-  const [search, setSearch] = useState("");
+  
   const API_URL = "http://localhost:5000/api/students";
   const MODAL_ID = "modalSiswa";
   const minDate = "1990-01-01";
@@ -124,13 +124,7 @@ export default function Beranda() {
       });
   };
 
-  // Filter
-  const filteredStudents = students.filter(
-    (item) =>
-      item.nama_siswa.toLowerCase().includes(search.toLowerCase()) ||
-      item.jurusan_siswa.toLowerCase().includes(search.toLowerCase()) ||
-      item.kode_siswa.toLowerCase().includes(search.toLowerCase())
-  );
+
 
   if (loading) return <div className="text-center mt-5">Loading...</div>;
 
@@ -140,15 +134,7 @@ export default function Beranda() {
 
       {/* === SEARCH BAR === */}
       <div className="row mb-4">
-        <div className="col-md-10">
-          <input
-            type="text"
-            className="form-control"
-            placeholder="Cari kode, nama, atau jurusan siswa..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-        </div>
+        
 
         <div className="col-md-2">
           <button
@@ -165,7 +151,7 @@ export default function Beranda() {
 
       {/* === TABEL DATA === */}
       <SiswaTable
-        filteredStudents={filteredStudents}
+        students={students}
         formatDate={formatDate}
         onEdit={handleEdit}
         onDelete={handleDelete}

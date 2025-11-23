@@ -1,6 +1,4 @@
-import React from "react";
-
-export default function SiswaTable({ filteredStudents, formatDate, onEdit, onDelete }) {
+export default function SiswaTable({ students, formatDate, onEdit, onDelete }) {
   return (
     <table className="table table-striped table-bordered mt-3">
       <thead>
@@ -14,7 +12,7 @@ export default function SiswaTable({ filteredStudents, formatDate, onEdit, onDel
         </tr>
       </thead>
       <tbody>
-        {filteredStudents.map((item) => (
+        {students.map((item) => (
           <tr key={item.kode_siswa}>
             <td>{item.kode_siswa}</td>
             <td>{item.nama_siswa}</td>
