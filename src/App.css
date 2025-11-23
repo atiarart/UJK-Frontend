@@ -1,0 +1,9 @@
+/* Pastikan kode ini ada di dalam file App.css */
+
+html, body, #root { 
+    /* 1. Reset Margin & Padding standar */
+    margin: 0;
+    padding: 0;
+    /* 2. Kunci: Atur tinggi menjadi 100% dari induk */
+    height: 100%; 
+}
